@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Mahjong Solitaire</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="topbar">
+      <button id="menuBtn" aria-label="Menu">
+        <svg
+          viewBox="0 0 24 24"
+          width="26"
+          height="26"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+        >
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+      <div id="heading">
+        <div id="title">Mahjong</div>
+        <div id="hud" aria-live="polite">00:00 · 0 moves</div>
+      </div>
+    </div>
+
+    <div id="rack">
+      <div id="rackHeading">
+        <span>Holding rack</span>
+        <span id="rackCount" aria-live="polite">0/4</span>
+        <button id="rackReturn" type="button" hidden>Return tile</button>
+      </div>
+      <div id="rackSlots" role="group" aria-label="Four tile holding slots">
+        <button
+          class="rack-slot"
+          type="button"
+          data-slot="0"
+          aria-label="Empty holding slot 1 of 4"
+        ></button>
+        <button
+          class="rack-slot"
+          type="button"
+          data-slot="1"
+          aria-label="Empty holding slot 2 of 4"
+        ></button>
+        <button
+          class="rack-slot"
+          type="button"
+          data-slot="2"
+          aria-label="Empty holding slot 3 of 4"
+        ></button>
+        <button
+          class="rack-slot"
+          type="button"
+          data-slot="3"
+          aria-label="Empty holding slot 4 of 4"
+        ></button>
+      </div>
+      <p id="rackMessage" aria-live="polite">Select a free tile. Matching pairs clear automatically.</p>
+    </div>
+
+    <div id="boardViewport" role="region" aria-label="Mahjong board area" tabindex="0">
+      <div id="board" role="group" aria-label="Mahjong tile board"></div>
+    </div>
+
+    <div id="bar">
+      <button id="undo" aria-label="Undo" title="Undo">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M9 14L4 9l5-5" />
+          <path d="M4 9h10a6 6 0 0 1 0 12h-3" />
+        </svg>
+      </button>
+      <button id="hint" aria-label="Hint" title="Hint">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M9 18h6" />
+          <path d="M10 21h4" />
+          <path
+            d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"
+          />
+        </svg>
+      </button>
+      <button id="barShuffle" aria-label="Shuffle" title="Shuffle">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M16 3h5v5" />
+          <path d="M4 20L21 3" />
+          <path d="M21 16v5h-5" />
+          <path d="M15 15l6 6" />
+          <path d="M4 4l5 5" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="start" role="dialog" aria-modal="true" aria-label="Main menu">
+      <div class="startCard">
+        <div id="seal">麻</div>
+        <h1>Mahjong</h1>
+        <p class="sub">Solitaire</p>
+        <div id="deco">
+          <div
+            class="decoTile"
+            style="background-image: url(&quot;tiles/Chun.svg&quot;)"
+          ></div>
+          <div
+            class="decoTile"
+            style="background-image: url(&quot;tiles/Hatsu.svg&quot;)"
+          ></div>
+          <div
+            class="decoTile"
+            style="background-image: url(&quot;tiles/Man1.svg&quot;)"
+          ></div>
+        </div>
+        <button id="play">Play</button>
+        <button id="continueGame" hidden>Continue game</button>
+        <button id="howToPlay">How to play</button>
+        <p id="best"></p>
+      </div>
+    </div>
+
+    <div id="menu" role="dialog" aria-modal="true" aria-label="Game menu" hidden>
+      <div class="box">
+        <h2>Paused</h2>
+        <button id="resume">Resume</button>
+        <button id="menuHelp">How to play</button>
+        <button id="menuShuffle">Shuffle</button>
+        <button id="menuNew">New Game</button>
+        <button id="menuHome">Main Menu</button>
+      </div>
+    </div>
+
+    <div id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+      <div class="box helpBox">
+        <h2 id="helpTitle">How to play</h2>
+        <ul>
+          <li>Match two tiles from the same group to remove them.</li>
+          <li>A tile is free when it is not covered and at least one side (left or right) is open.</li>
+          <li>Flowers match other flowers, and seasons match other seasons.</li>
+          <li>
+            Select a free tile to send it to the next open rack slot. Tiles in
+            the rack no longer block the board.
+          </li>
+          <li>
+            When a matching tile is added, the pair sparks and clears
+            automatically. Other rack tiles slide left to fill the gaps.
+          </li>
+          <li>
+            Select a tile in the rack and press Return tile to put it back in
+            its original spot. Each selection and return counts as a move.
+          </li>
+          <li>
+            If all four slots fill without making a pair, the round ends. Use
+            Undo or Shuffle to recover, or start a new game. Undo reverses the
+            last selection or return; Shuffle returns rack tiles to the board.
+          </li>
+          <li>Clear every tile to win. Use Hint, Undo, or Shuffle if you need help.</li>
+        </ul>
+        <p class="keyboardHelp">Keyboard: P pause, Esc deselect, N new game, U undo, H hint, S shuffle.</p>
+        <button id="closeHelp">Got it</button>
+      </div>
+    </div>
+
+    <div id="win" role="dialog" aria-modal="true" aria-label="Game won" hidden>
+      <div class="box">
+        <h2>You won!</h2>
+        <p id="winStats"></p>
+        <button id="again">Play again</button>
+      </div>
+    </div>
+
+    <div id="stuck" role="dialog" aria-modal="true" aria-label="No moves available" hidden>
+      <div class="box">
+        <h2>No moves left</h2>
+        <p id="stuckMsg">There are no matching pairs available.</p>
+        <button id="shuffle">Shuffle</button>
+        <button id="stuckUndo">Undo</button>
+        <button id="stuckNew">New Game</button>
+      </div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
